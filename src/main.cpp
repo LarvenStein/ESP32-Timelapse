@@ -5,6 +5,7 @@
 #include "LittleFS.h"
 #include "file_handler.h"
 #include "wifi_manager.h"
+#include "routes/capture_settings_route.h"
 #include "routes/index_route.h"
 #include "routes/wifi_route.h"
 
@@ -19,6 +20,7 @@ void setup() {
     // Set up HTTP Routes
     setupIndexRoute(server);
     setupWifiConfigRoute(server);
+    setupCaptureSettingsRoute(server);    
 
     server.serveStatic("/", LittleFS, "/");
 

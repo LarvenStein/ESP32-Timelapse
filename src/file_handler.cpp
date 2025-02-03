@@ -1,7 +1,7 @@
 #include "file_handler.h"
 
 void initFileSystem() {
-    if (!LittleFS.begin(true)) {
+    if (!LittleFS.begin()) {
         Serial.println("LittleFS Mount Failed");
     }
     if (!SD_MMC.begin()) {

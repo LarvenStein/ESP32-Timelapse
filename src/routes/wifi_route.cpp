@@ -1,11 +1,11 @@
 #include "wifi_route.h"
 
-String processor(const String& var) {
+static String processor(const String& var) {
     static std::map<String, String> varMap = {
-        {"ip", readFile("/localIP.txt")},
-        {"gateway", readFile("/gateway.txt")},
-        {"subnet", readFile("/subnet.txt")},
-        {"ssid", readFile("/wifi_ssid.txt")}
+        {"IP", readFile("/localIP.txt")},
+        {"GATEWAY", readFile("/gateway.txt")},
+        {"SUBNET", readFile("/subnet.txt")},
+        {"SSID", readFile("/wifi_ssid.txt")}
     };
 
     auto it = varMap.find(var);
@@ -14,12 +14,12 @@ String processor(const String& var) {
 
 void setupWifiConfigRoute(AsyncWebServer& server) {
     server.on("/wifi", HTTP_GET, [](AsyncWebServerRequest *request){
-        request->send(LittleFS, "/wifi_config.html", "text/html", processor);
+       request->send(LittleFS, "/wifimanager.html", "text/html", false, processor);
     });
     
     server.on("/wifi", HTTP_POST, [](AsyncWebServerRequest *request){
         String ssid = request->arg("ssid");
-        String password = request->arg("password");
+        String password = request->arg("pass");
         String ip = request->arg("ip");
         String gateway = request->arg("gateway");
         String subnet = request->arg("subnet");
@@ -30,8 +30,10 @@ void setupWifiConfigRoute(AsyncWebServer& server) {
         writeFile("/gateway.txt", gateway);
         writeFile("/subnet.txt", subnet);
 
-        request->send(200, "text/plain", "WiFi settings saved. Rebooting...");
+        String newLocation = "http://" + ip;
+        request->redirect(newLocation);
         delay(1000);
+
         ESP.restart();
     });
 }
