@@ -9,14 +9,14 @@ void initWiFi() {
     String ssid = readFile("/wifi_ssid.txt");
     String password = readFile("/wifi_password.txt");
 
-    String ipAdress = readFile("/ip_address.txt");
+    String ipAddress = readFile("/localIP.txt");
     String gateway = readFile("/gateway.txt");
     String subnet = readFile("/subnet.txt");
     
     if (ssid.length() > 0 && password.length() > 0) {
         WiFi.mode(WIFI_STA);
 
-        localIP.fromString(ipAdress);
+        localIP.fromString(ipAddress);
         localGateway.fromString(gateway);
         subnetMask.fromString(subnet);
 
