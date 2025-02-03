@@ -11,7 +11,6 @@ static String processor(const String& var) {
     auto it = varMap.find(var);
     return (it != varMap.end()) ? it->second : String();
 }
-
 void setupWifiConfigRoute(AsyncWebServer& server) {
     server.on("/wifi", HTTP_GET, [](AsyncWebServerRequest *request){
        request->send(LittleFS, "/wifimanager.html", "text/html", false, processor);
