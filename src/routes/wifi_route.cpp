@@ -5,7 +5,9 @@ static String processor(const String& var) {
         {"IP", readFile("/localIP.txt")},
         {"GATEWAY", readFile("/gateway.txt")},
         {"SUBNET", readFile("/subnet.txt")},
-        {"SSID", readFile("/wifi_ssid.txt")}
+        {"SSID", readFile("/wifi_ssid.txt")},
+        {"P_DNS", readFile("/primaryDNS.txt")},
+        {"S_DNS", readFile("/secondaryDNS.txt")}
     };
 
     auto it = varMap.find(var);
@@ -22,12 +24,16 @@ void setupWifiConfigRoute(AsyncWebServer& server) {
         String ip = request->arg("ip");
         String gateway = request->arg("gateway");
         String subnet = request->arg("subnet");
+        String primaryDNS = request->arg("p_dns");
+        String secondaryDNS = request->arg("s_dns");
 
         writeFile("/wifi_ssid.txt", ssid);
         writeFile("/wifi_password.txt", password);
         writeFile("/localIP.txt", ip);
         writeFile("/gateway.txt", gateway);
         writeFile("/subnet.txt", subnet);
+        writeFile("/primaryDNS.txt", primaryDNS);
+        writeFile("/secondaryDNS.txt", secondaryDNS);
 
         String newLocation = "http://" + ip;
         request->redirect(newLocation);

@@ -3,7 +3,8 @@
 IPAddress localIP;
 IPAddress localGateway;
 IPAddress subnetMask;
-
+IPAddress primaryDNS;
+IPAddress secondaryDNS;
 
 void initWiFi() {
     String ssid = readFile("/wifi_ssid.txt");
@@ -12,6 +13,8 @@ void initWiFi() {
     String ipAddress = readFile("/localIP.txt");
     String gateway = readFile("/gateway.txt");
     String subnet = readFile("/subnet.txt");
+    String primaryDNSAddress = readFile("/primaryDNS.txt");
+    String secondaryDNSAddress = readFile("/secondaryDNS.txt");
     
     if (ssid.length() > 0 && password.length() > 0) {
         WiFi.mode(WIFI_STA);
@@ -19,8 +22,10 @@ void initWiFi() {
         localIP.fromString(ipAddress);
         localGateway.fromString(gateway);
         subnetMask.fromString(subnet);
+        primaryDNS.fromString(primaryDNSAddress);
+        secondaryDNS.fromString(secondaryDNSAddress);
 
-        if (!WiFi.config(localIP, localGateway, subnetMask)){
+        if (!WiFi.config(localIP, localGateway, subnetMask, primaryDNS, secondaryDNS)){
             Serial.println("STA Failed to configure");
             return;
         }

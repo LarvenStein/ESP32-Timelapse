@@ -7,6 +7,8 @@ void initFileSystem() {
     if (!SD_MMC.begin()) {
         Serial.println("SD Card Mount Failed");
     }
+        Serial.println("SD Card initialized");
+
 }
 
 String readFile(const char* path) {
