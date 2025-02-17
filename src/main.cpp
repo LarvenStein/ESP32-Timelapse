@@ -24,7 +24,7 @@ void setup() {
     Serial.begin(115200);
 
     pinMode(4, OUTPUT);
-  digitalWrite(4, LOW);
+    digitalWrite(4, LOW);
     
     initCamera();
     initFileSystem();
