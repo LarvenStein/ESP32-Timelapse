@@ -12,6 +12,7 @@
 #include "routes/capture_settings_route.h"
 #include "routes/index_route.h"
 #include "routes/wifi_route.h"
+#include "routes/capture_list_route.h"
 #include "camera_provider.h"
 
 
@@ -39,9 +40,10 @@ void setup() {
     setupIndexRoute(server);
     setupWifiConfigRoute(server);
     setupCaptureSettingsRoute(server);    
+    setupRawListingRoute(server);
 
     server.serveStatic("/", LittleFS, "/");
-    server.serveStatic("/sdcard", SD_MMC, "/");
+    server.serveStatic("/captures", SD_MMC, "/");
 
     server.begin();
 }
