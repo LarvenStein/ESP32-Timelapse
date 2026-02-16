@@ -23,10 +23,6 @@ Create crappy timelapses with your ESP32-cam
 ### Here is a video walkthrough if my wording is too poor
 
 [[Video link](https://media.eike.in/esp32-timelapse/tutorial-esp32cam.webm)]
-<video controls>
-  <source src="https://media.eike.in/esp32-timelapse/tutorial-esp32cam.webm" type="video/webm">
-  Your browser does not support HTML video.
-</video>
 
 ## Libraries / things used
 
