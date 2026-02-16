@@ -1,3 +1,7 @@
+> [!NOTE]  
+> This project is both on [codeberg](https://codeberg.org/aikhae/ESP32-Timelapse) and [github](https://github.com/LarvenStein/ESP32-Timelapse). [Codeberg](https://codeberg.org/aikhae/ESP32-Timelapse) is considerd the main repo, it mirrors to github every 8 hours.
+> [Visit the codeberg repo](https://codeberg.org/aikhae/ESP32-Timelapse)
+
 # ESP32-Timelapse
 
 Create crappy timelapses with your ESP32-cam
