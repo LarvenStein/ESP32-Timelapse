@@ -55,7 +55,6 @@ void setup() {
 }
 
 void loop() {
-    Serial.println("Hewwo :3");
     timeClient.update();
     time_t now = timeClient.getEpochTime();
 
