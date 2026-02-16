@@ -36,3 +36,10 @@ void setupRawListingRoute(AsyncWebServer& server) {
         request->send(200, "application/json", output);
     });
 }
+
+void setupHtmlListingRoute(AsyncWebServer& server) {
+    server.on("/timelapse", HTTP_GET, [](AsyncWebServerRequest *request) {
+        request->send(LittleFS, "/timelapse.html", "text/html", false);
+    });
+  
+}

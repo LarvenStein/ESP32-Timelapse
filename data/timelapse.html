@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>ESP Timelapse</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <script src="alpine.js" defer></script>
+  </head>
+  <body>
+    <div class="topnav">
+      <a href="/"><h1>ESP Timelapse</h1></a>
+      <div>
+        <p class="inline"><a href="/">Home</a></p>
+        <p class="inline"><a href="/timelapse">Timelapse</a></p>
+        <p class="inline"><a href="/settings">Capture Settings</a></p>
+        <p class="inline"><a href="/wifi">Wifi</a></p>
+      </div>
+    </div>
+    <div class="content" x-data="timelapseApp()" x-init="init()">
+      <h1>Captures</h1>
+
+      <button class="compile-btn" @click="showPopover = true">
+        Compile Timelapse
+      </button>
+
+      <div class="card-grid">
+        <!-- Timelapse Compilation Popover -->
+        <template x-if="showPopover">
+          <div class="popover-overlay" @click.self="showPopover = false">
+            <div class="popover">
+              <h2>Compile Timelapse</h2>
+
+              <div class="form-group">
+                <label for="fps">Frames per Second (FPS)</label>
+                <input
+                  type="number"
+                  id="fps"
+                  x-model.number="config.fps"
+                  min="1"
+                  max="60"
+                  :disabled="isProcessing"
+                />
+                <div class="help-text">
+                  Higher FPS = faster playback (recommended: 10-30)
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="quality">Video Quality</label>
+                <select
+                  id="quality"
+                  x-model="config.quality"
+                  :disabled="isProcessing"
+                >
+                  <option value="high">High (CRF 18)</option>
+                  <option value="medium">Medium (CRF 23)</option>
+                  <option value="low">Low (CRF 28)</option>
+                </select>
+                <div class="help-text">Lower quality = smaller file size</div>
+              </div>
+
+              <div class="form-group">
+                <label for="resolution">Output Resolution</label>
+                <select
+                  id="resolution"
+                  x-model="config.resolution"
+                  :disabled="isProcessing"
+                >
+                  <option value="original">Original</option>
+                  <option value="1080p">1080p (1920x1080)</option>
+                  <option value="720p">720p (1280x720)</option>
+                  <option value="480p">480p (854x480)</option>
+                </select>
+                <div class="help-text">
+                  Lower resolution = faster processing & smaller file
+                </div>
+              </div>
+
+              <div class="info-box">
+                <h3>Browser Compilation Limitations</h3>
+                <p>
+                  Browser-based compilation creates WebM videos, which may not be compatible with your Browser. This also puts a lot of load on your ESP.
+                </p>
+                <p>
+                  <strong
+                    >Recommended: Use Local FFmpeg for Best Results</strong
+                  >
+                </p>
+                <p style="margin-top: 1rem">
+                  <strong>1. Copy images from SD card to a folder</strong>
+                </p>
+                <p>
+                  <strong
+                    >2. Open terminal/command prompt in that folder</strong
+                  >
+                </p>
+                <p>
+                  <strong
+                    >3. Try this command:</strong
+                  >
+                </p>
+                <code x-text="generateFFmpegCommand()"></code>
+                <p style="margin-top: 1rem; font-size: 0.9rem">
+                  <strong>Why FFmpeg is better:</strong><br />
+                  <ul>
+                    <li>10-50x faster processing</li>
+                    <li>Creates MP4 files</li>
+                    <li>No memory limits</li>
+                  </ul>
+                </p>
+              </div>
+
+              <template x-if="isProcessing">
+                <div class="progress-container">
+                  <div class="progress-bar">
+                    <div class="progress-fill" :style="`width: ${progress}%`">
+                      <span x-text="`${Math.round(progress)}%`"></span>
+                    </div>
+                  </div>
+                  <div class="progress-text" x-text="progressText"></div>
+                </div>
+              </template>
+
+              <div class="button-group">
+                <button
+                  class="btn btn-secondary"
+                  @click="showPopover = false"
+                  :disabled="isProcessing"
+                >
+                  Cancel
+                </button>
+                <button
+                  class="btn btn-primary"
+                  @click="compileTimelapse()"
+                  :disabled="isProcessing || captures.length === 0"
+                >
+                  <span
+                    x-text="isProcessing ? 'Processing...' : 'Compile'"
+                  ></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <!-- Captures Grid -->
+        <template x-for="capture in captures">
+          <div class="card">
+            <h3 class="card-title" x-text="capture.split('/').pop()"></h3>
+            <img
+              x-bind:src="'/captures/'+capture"
+              loading="lazy"
+              style="width: 100%"
+            />
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <script src="timelapse.js"></script>
+  </body>
+</html>

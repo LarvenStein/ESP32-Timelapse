@@ -21,11 +21,14 @@ WiFiUDP ntpUDP;
 NTPClient timeClient(ntpUDP, "pool.ntp.org", 0, 60000); // Update interval set to 60 seconds
 
 void setup() {
-    WRITE_PERI_REG(RTC_CNTL_BROWN_OUT_REG, 0); //disable brownout detector
+   // WRITE_PERI_REG(RTC_CNTL_BROWN_OUT_REG, 0);
     Serial.begin(115200);
+    delay(1000); // Give power supply time to stabilize
+    Serial.println("=== BOOT START ===");
 
     pinMode(4, OUTPUT);
     digitalWrite(4, LOW);
+    Serial.println("Flash LED off");
     
     initCamera();
     initFileSystem();
@@ -41,14 +44,18 @@ void setup() {
     setupWifiConfigRoute(server);
     setupCaptureSettingsRoute(server);    
     setupRawListingRoute(server);
+    setupHtmlListingRoute(server);
 
     server.serveStatic("/", LittleFS, "/");
     server.serveStatic("/captures", SD_MMC, "/");
 
     server.begin();
+
+    Serial.println("=== BOOT COMPLETE ===");
 }
 
 void loop() {
+    Serial.println("Hewwo :3");
     timeClient.update();
     time_t now = timeClient.getEpochTime();
 

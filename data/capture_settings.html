@@ -1,39 +1,48 @@
 <!DOCTYPE html>
 <html>
-<head>
-  <title>Capture Settings</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" type="text/css" href="style.css">
-</head>
-<body>
-  <div class="topnav">
-    <a href="/"><h1>ESP Timelapse</h1></a>
+  <head>
+    <title>Capture Settings</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" type="text/css" href="style.css" />
+  </head>
+  <body>
+    <div class="topnav">
+      <a href="/"><h1>ESP Timelapse</h1></a>
 
-    <div>
-      <p class="inline"><a href="/">Home</a></p>
-      <p class="inline"><a href="/captures">Captures</a></p>
-      <p class="inline"><a href="/timelapse">Timelapse</a></p>
-      <p class="inline"><a href="/settings">Capture Settings</a></p>
-      <p class="inline"><a href="/wifi">Wifi</a></p>
-    </div>
-  </div>
-  <div class="content">
-    <div class="card-grid">
-      <div class="card">
-        <h1>Capture Settings</h1>
-        <p>Previous captures will <b>STAY</b>!</p>
-        <p>Device will restart after saving</p>
-        <form action="/settings" method="POST">
-            <p>
-              <label for="interval">Interval</label><br>
-              each<input type="number" id ="interval" name="interval" value="%INTERVAL%">seconds<br>
-              <label for="until">Active until (UTC):</label><br>
-              <input type="datetime-local"  id="until" name="until" value="%UNTIL%"><br>
-              <input type ="submit" value ="Submit">
-            </p>
-          </form>
+      <div>
+        <p class="inline"><a href="/">Home</a></p>
+        <p class="inline"><a href="/timelapse">Timelapse</a></p>
+        <p class="inline"><a href="/settings">Capture Settings</a></p>
+        <p class="inline"><a href="/wifi">Wifi</a></p>
       </div>
     </div>
-  </div>
-</body>
+    <div class="content">
+      <div class="card-grid">
+        <div class="card">
+          <h1>Capture Settings</h1>
+          <p>Previous captures will <b>STAY</b>!</p>
+          <p>Device will restart after saving</p>
+          <form action="/settings" method="POST">
+            <p>
+              <label for="interval">Interval</label><br />
+              each<input
+                type="number"
+                id="interval"
+                name="interval"
+                value="%INTERVAL%"
+              />seconds<br />
+              <label for="until">Active until (UTC):</label><br />
+              <input
+                type="datetime-local"
+                id="until"
+                name="until"
+                value="%UNTIL%"
+              /><br />
+              <input type="submit" value="Submit" />
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
 </html>

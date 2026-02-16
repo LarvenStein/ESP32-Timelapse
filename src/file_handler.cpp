@@ -1,14 +1,19 @@
 #include "file_handler.h"
 
 void initFileSystem() {
-    if (!LittleFS.begin()) {
-        Serial.println("LittleFS Mount Failed");
+    Serial.println("Mounting LittleFS...");
+    if(!LittleFS.begin(false)){
+        Serial.println("LittleFS Mount Failed!");
+        return;
     }
-    if (!SD_MMC.begin()) {
-        Serial.println("SD Card Mount Failed");
+    Serial.println("LittleFS mounted");
+    
+    Serial.println("Mounting SD_MMC...");
+    if(!SD_MMC.begin()){
+        Serial.println("SD Card Mount Failed!");
+        return;
     }
-        Serial.println("SD Card initialized");
-
+    Serial.println("SD_MMC mounted");
 }
 
 String readFile(const char* path) {
