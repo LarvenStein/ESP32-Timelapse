@@ -2,6 +2,9 @@
 
 Create crappy timelapses with your ESP32-cam
 
+> [!WARNING]
+> This project is not well tested. If something about this sucks or something is broken, open an issue :)
+
 ## What you'll need
 
 - ESP32-Cam
